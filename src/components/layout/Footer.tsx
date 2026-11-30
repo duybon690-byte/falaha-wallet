@@ -74,12 +74,9 @@ export function Footer() {
 
         <div className="inlay mt-16 opacity-60" />
 
-        <div className="mt-8 flex flex-col gap-4 text-micro text-muted md:flex-row md:items-start md:justify-between">
-          <p>
-            © {year} {siteConfig.brand}. All rights reserved.
-          </p>
-          <p className="max-w-xl md:text-right">{siteConfig.disclaimer} Nothing on this site is financial advice.</p>
-        </div>
+        <p className="mt-8 text-micro text-muted">
+          © {year} {siteConfig.brand}. All rights reserved.
+        </p>
       </Container>
     </footer>
   );

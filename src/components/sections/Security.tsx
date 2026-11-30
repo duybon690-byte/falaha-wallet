@@ -2,7 +2,6 @@ import { security, type SecurityPrinciple } from "@/config/content";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { KeyOwnershipArt, OfflineArt, RecoveryArt, VerifyArt } from "@/components/illustrations/LineArt";
-import { Info } from "lucide-react";
 import type { ReactElement } from "react";
 
 const art: Record<SecurityPrinciple["id"], (p: { className?: string }) => ReactElement> = {
@@ -43,11 +42,6 @@ export function Security() {
             );
           })}
         </ul>
-
-        <p className="mt-10 flex max-w-3xl gap-3 text-small text-muted">
-          <Info aria-hidden size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-gold" />
-          {security.disclaimer}
-        </p>
       </Container>
     </section>
   );

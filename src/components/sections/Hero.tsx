@@ -111,7 +111,7 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto mt-12 flex max-w-site items-end justify-between px-gutter lg:absolute lg:inset-x-0 lg:bottom-8 lg:mt-0">
-        <ConceptTag label={`${siteConfig.marketing.imageryLabel} · Target ${siteConfig.marketing.launchWindowTitle}`} />
+        <ConceptTag label={siteConfig.marketing.productLineLabel} />
         <a
           href="#overview"
           className="hidden items-center gap-3 text-micro text-muted transition-colors hover:text-gold sm:inline-flex"

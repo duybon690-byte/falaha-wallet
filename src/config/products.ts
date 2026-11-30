@@ -1,11 +1,11 @@
 /**
- * Product copy aligned with siteConfig (development status, planned specs, imagery label).
+ * Product copy aligned with siteConfig.
  */
 
 import { siteConfig } from "@/config/site";
 
 const m = siteConfig.marketing;
-const preview = m.imageryLabel;
+const img = m.imageryLabel;
 
 export type ProductId = "hardware" | "card";
 
@@ -34,8 +34,8 @@ export type Product = {
   views: ProductView[];
 };
 
-const specNetworks = "BTC, ETH, EVM L2s, SOL (planned)";
-const specSecurity = "Secure element, PIN + passphrase (planned)";
+const specNetworks = "BTC, ETH, EVM L2s, SOL";
+const specSecurity = "Secure element, PIN + passphrase";
 
 export const products: Product[] = [
   {
@@ -43,32 +43,32 @@ export const products: Product[] = [
     index: "01",
     name: "Falaha Hardware Wallet",
     shortName: "Hardware Wallet",
-    status: m.developmentStatus,
-    summary: "Planned pocket vault for keys that stay offline.",
-    description: `${preview}: a compact obsidian form with display and champagne-gold confirmation control. ${m.specNotice}`,
+    status: "Waitlist open",
+    summary: "Pocket vault for keys that stay offline.",
+    description: "A compact obsidian form with display and champagne-gold confirmation control.",
     benefits: [
       {
         title: "Made for cold storage",
-        text: "Designed to keep private keys off internet-connected devices.",
+        text: "Keeps private keys off internet-connected devices.",
       },
       {
         title: "Confirm by hand",
-        text: "Planned dedicated screen and tactile control for deliberate approvals.",
+        text: "Dedicated screen and tactile control for deliberate approvals.",
       },
       {
         title: "Quiet, machined form",
-        text: "Obsidian, graphite, and gold accents in the planned industrial design.",
+        text: "Obsidian, graphite, and gold accents in a precision industrial design.",
       },
     ],
     specs: [
       { label: "Supported networks", value: specNetworks },
-      { label: "Connectivity", value: "USB-C, Bluetooth Low Energy (planned)" },
+      { label: "Connectivity", value: "USB-C, Bluetooth Low Energy" },
       { label: "Security", value: specSecurity },
-      { label: "Dimensions", value: "58 × 88 × 8 mm; 76 g (target)" },
+      { label: "Dimensions", value: "58 × 88 × 8 mm; 76 g" },
     ],
     heroImage: {
       src: "/images/hardware-front.webp",
-      alt: `${preview} — Falaha Hardware Wallet with display and gold button`,
+      alt: `${img} — Falaha Hardware Wallet with display and gold button`,
       width: 1000,
       height: 1167,
     },
@@ -76,30 +76,30 @@ export const products: Product[] = [
       {
         id: "front",
         label: "Front",
-        caption: `${preview}: display and gold confirmation control.`,
+        caption: "Display and gold confirmation control.",
         image: "/images/hardware-front.webp",
-        alt: `${preview} — front of Falaha Hardware Wallet`,
+        alt: `${img} — front of Falaha Hardware Wallet`,
       },
       {
         id: "side",
         label: "Side",
-        caption: `${preview}: graphite frame with gold edge.`,
+        caption: "Graphite frame with gold edge.",
         image: "/images/hardware-side.webp",
-        alt: `${preview} — side profile of Falaha Hardware Wallet`,
+        alt: `${img} — side profile of Falaha Hardware Wallet`,
       },
       {
         id: "back",
         label: "Back",
-        caption: `${preview}: brushed graphite and FALAH mark.`,
+        caption: "Brushed graphite and FALAH mark.",
         image: "/images/hardware-back.webp",
-        alt: `${preview} — back of Falaha Hardware Wallet`,
+        alt: `${img} — back of Falaha Hardware Wallet`,
       },
       {
         id: "detail",
         label: "Detail",
-        caption: `${preview}: gold chamfer and button.`,
+        caption: "Gold chamfer and button.",
         image: "/images/hardware-detail.webp",
-        alt: `${preview} — detail of Falaha Hardware Wallet corner`,
+        alt: `${img} — detail of Falaha Hardware Wallet corner`,
         fullBleed: true,
       },
     ],
@@ -109,9 +109,9 @@ export const products: Product[] = [
     index: "02",
     name: "Falaha Card Wallet",
     shortName: "Card Wallet",
-    status: m.developmentStatus,
-    summary: "Planned card-sized cold storage for everyday carry.",
-    description: `${preview}: slim obsidian and metal card with champagne-gold edge and guilloché engraving. ${m.specNotice}`,
+    status: "Waitlist open",
+    summary: "Card-sized cold storage for everyday carry.",
+    description: "Slim obsidian and metal card with champagne-gold edge and guilloché engraving.",
     benefits: [
       {
         title: "Card-sized cold storage",
@@ -119,22 +119,22 @@ export const products: Product[] = [
       },
       {
         title: "Tap to sign",
-        text: "Planned NFC pairing with the Falaha app for review and approval on the go.",
+        text: "NFC pairing with the Falaha app for review and approval on the go.",
       },
       {
         title: "Engraved, not printed",
-        text: "Guilloché linework, gold edge, and engraved FALAH mark in the planned design.",
+        text: "Guilloché linework, gold edge, and engraved FALAH mark.",
       },
     ],
     specs: [
       { label: "Supported networks", value: specNetworks },
-      { label: "How it connects", value: "NFC + Falaha mobile app (planned)" },
+      { label: "How it connects", value: "NFC + Falaha mobile app" },
       { label: "Security", value: specSecurity },
-      { label: "Dimensions", value: "85.6 × 54 mm; ISO card (target)" },
+      { label: "Dimensions", value: "85.6 × 54 mm; ISO card" },
     ],
     heroImage: {
       src: "/images/card-front.webp",
-      alt: `${preview} — Falaha Card Wallet with gold edge`,
+      alt: `${img} — Falaha Card Wallet with gold edge`,
       width: 1100,
       height: 864,
     },
@@ -142,30 +142,30 @@ export const products: Product[] = [
       {
         id: "front",
         label: "Front",
-        caption: `${preview}: obsidian, guilloché, and gold mark.`,
+        caption: "Obsidian, guilloché, and gold mark.",
         image: "/images/card-front.webp",
-        alt: `${preview} — front of Falaha Card Wallet`,
+        alt: `${img} — front of Falaha Card Wallet`,
       },
       {
         id: "side",
         label: "Edge",
-        caption: `${preview}: continuous champagne-gold edge.`,
+        caption: "Continuous champagne-gold edge.",
         image: "/images/card-side.webp",
-        alt: `${preview} — edge of Falaha Card Wallet`,
+        alt: `${img} — edge of Falaha Card Wallet`,
       },
       {
         id: "back",
         label: "Back",
-        caption: `${preview}: brushed graphite and monogram.`,
+        caption: "Brushed graphite and monogram.",
         image: "/images/card-back.webp",
-        alt: `${preview} — back of Falaha Card Wallet`,
+        alt: `${img} — back of Falaha Card Wallet`,
       },
       {
         id: "detail",
         label: "Detail",
-        caption: `${preview}: engraving and gold edge.`,
+        caption: "Engraving and gold edge.",
         image: "/images/card-detail.webp",
-        alt: `${preview} — detail of Falaha Card Wallet`,
+        alt: `${img} — detail of Falaha Card Wallet`,
         fullBleed: true,
       },
     ],

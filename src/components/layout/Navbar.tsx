@@ -175,9 +175,7 @@ export function Navbar({ home = true }: { home?: boolean }) {
               <Button href={href("#wallets")} onClick={() => setOpen(false)} className="w-full">
                 Discover Wallet
               </Button>
-              <p className="mt-5 text-center text-micro text-muted">
-                {siteConfig.marketing.developmentStatus} · Target {siteConfig.marketing.launchWindowTitle}
-              </p>
+              <p className="mt-5 text-center text-micro text-muted">{siteConfig.tagline}</p>
             </div>
           </motion.div>
         ) : null}

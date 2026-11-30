@@ -18,11 +18,10 @@ export default function TermsPage() {
       </p>
       <h2>What this site is</h2>
       <p>
-        {siteConfig.url} presents Falaha Wallet while it is {m.developmentStatus.toLowerCase()}. It does not process
-        payments, connect to wallets or blockchains, or provide customer accounts at checkout.
+        {siteConfig.url} presents Falaha Wallet products and waitlist sign-up. It does not process payments, connect to
+        wallets or blockchains, or provide customer accounts at checkout on this site.
       </p>
       <h2>Product information</h2>
-      <p>{siteConfig.disclaimer}</p>
       <p>
         Target pre-orders: {m.launchWindowTitle}. Planned pricing: {m.hardwareFrom} (hardware), {m.cardFrom} (card).
         Shipping is planned for {m.regions}. Final terms appear at checkout when sales open.

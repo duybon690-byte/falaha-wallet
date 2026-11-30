@@ -38,8 +38,6 @@ export default function PrivacyPage() {
       </p>
       <h2>Retention</h2>
       <p>We keep contact data until you unsubscribe or ask us to delete it, or until it is no longer needed for launch communications.</p>
-      <h2>Product information on this site</h2>
-      <p>{siteConfig.disclaimer}</p>
       <h2>Privacy contact</h2>
       <p>
         <a className="text-platinum hover:text-gold" href={`mailto:${siteConfig.contact.email}`}>

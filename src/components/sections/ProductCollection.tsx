@@ -97,8 +97,6 @@ function ProductPanel({ product, flip }: { product: Product; flip: boolean }) {
             </div>
           ))}
         </dl>
-        <p className="mt-4 text-micro text-muted">{siteConfig.marketing.specNotice}</p>
-
         <div className="mt-9">
           <Button href={`#showcase-${product.id}`} variant="secondary">
             Explore {product.shortName}

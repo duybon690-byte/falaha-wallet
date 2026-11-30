@@ -11,7 +11,7 @@ export const siteConfig = {
   url: "https://falahassets.com",
   title: "Falaha Wallet — Your assets. Your keys. Your control.",
   description:
-    "Falaha Wallet by FALAH: hardware and card cold-storage wallets in development. Design previews, planned specs, and waitlist for launch in the second half of 2026.",
+    "Falaha Wallet by FALAH: premium hardware and card cold-storage wallets for self-custody. Join the waitlist for launch updates.",
   tagline: "A new standard for digital asset protection.",
   locale: "en_US",
   ogImage: "/images/og-image.png",
@@ -36,8 +36,8 @@ export const siteConfig = {
   ] satisfies NavItem[],
 
   marketing: {
-    developmentStatus: "In development",
-    imageryLabel: "Design preview",
+    productLineLabel: "Hardware & card wallet",
+    imageryLabel: "Falaha Wallet",
     launchWindow: "second half of 2026",
     launchWindowTitle: "Second half of 2026",
     waitlistCta: "Join waitlist",
@@ -45,9 +45,5 @@ export const siteConfig = {
     hardwareFrom: "From USD 279",
     cardFrom: "From USD 199",
     plannedNetworks: "Bitcoin, Ethereum, major EVM L2s (Arbitrum, Base, Polygon), and Solana",
-    specNotice: "Planned for launch. Specifications, pricing, and certifications may change before release.",
   },
-
-  disclaimer:
-    "Images are design previews, not production hardware. Planned specifications, pricing, launch timing, and certifications may change before FALAH releases final product documentation.",
 } as const;

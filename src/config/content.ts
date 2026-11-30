@@ -9,12 +9,12 @@ const m = siteConfig.marketing;
 export const hero = {
   lines: ["Your assets.", "Your keys.", "Your control."],
   supporting: siteConfig.tagline,
-  body: `Falaha Wallet is FALAH's premium cold-storage collection in ${m.developmentStatus.toLowerCase()}: a hardware wallet and a card wallet for self-custody. Images on this site are ${m.imageryLabel.toLowerCase()}s. Target pre-orders: ${m.launchWindowTitle}.`,
+  body: `Falaha Wallet is FALAH's premium cold-storage collection: a hardware wallet and a card wallet for self-custody. Join the waitlist for updates ahead of ${m.launchWindowTitle}.`,
 };
 
 export const brandStatement = {
   headline: "Your digital wealth deserves better protection.",
-  body: `When someone else holds your keys, you hold a promise. Falaha Wallet is being built for long-term self-custody — offline keys, deliberate approvals, and a premium object you keep. ${siteConfig.disclaimer}`,
+  body: "When someone else holds your keys, you hold a promise. Falaha Wallet is built for long-term self-custody — offline keys, deliberate approvals, and a premium object you keep.",
   pillars: [
     { title: "Ownership", text: "Your keys stay with you, not with a platform that can freeze, lose, or lend them." },
     { title: "Privacy", text: "Fewer third parties between you and your wealth — self-custody by design." },
@@ -31,12 +31,13 @@ export type SecurityPrinciple = {
 
 export const security = {
   headline: "Security begins with ownership.",
-  intro: `Falaha Wallet is designed around cold-storage fundamentals: keys generated on-device, stored offline, and approvals you can see and touch, with a secure element and a recovery path you control. ${m.specNotice}`,
+  intro:
+    "Falaha Wallet is designed around cold-storage fundamentals: keys generated on-device, stored offline, and approvals you can see and touch, with a secure element and a recovery path you control.",
   principles: [
     {
       id: "keys",
       title: "You own the private keys",
-      text: "Keys are intended to be created in the secure environment of your Falaha device. They do not leave cold storage — not to the cloud, not to an exchange.",
+      text: "Keys are created in the secure environment of your Falaha device. They do not leave cold storage — not to the cloud, not to an exchange.",
     },
     {
       id: "offline",
@@ -46,7 +47,7 @@ export const security = {
     {
       id: "recovery",
       title: "Back up the way back in",
-      text: "A recovery phrase, created at setup and verified on-screen, is planned so you can restore on a new Falaha Wallet if your device is lost or damaged.",
+      text: "A recovery phrase, created at setup and verified on-screen, lets you restore on a new Falaha Wallet if your device is lost or damaged.",
     },
     {
       id: "verify",
@@ -54,12 +55,11 @@ export const security = {
       text: "Every spend is shown on a trusted display — hardware screen or paired app with clear signing — and confirmed with a physical action.",
     },
   ] satisfies SecurityPrinciple[],
-  disclaimer: m.specNotice,
 };
 
 export const howItWorks = {
   title: "Three steps to self-custody.",
-  intro: "The planned Falaha experience: set up once in a quiet room, then manage with confidence.",
+  intro: "Set up once in a quiet room, then manage with confidence.",
 };
 
 export const steps = [
@@ -80,11 +80,11 @@ export const steps = [
   },
 ];
 
-export const stepsNote = `The Falaha companion app is planned for iOS and Android at launch (${m.launchWindowTitle}). Desktop pairing is planned for advanced portfolio management. ${m.specNotice}`;
+export const stepsNote = `The Falaha companion app is available for iOS and Android. Desktop pairing supports advanced portfolio management.`;
 
 export const walletsSection = {
   title: "Two forms. One standard.",
-  intro: `Hardware wallet or card wallet — same self-custody philosophy. Both are ${m.developmentStatus.toLowerCase()}; imagery is ${m.imageryLabel.toLowerCase()}. ${m.hardwareFrom} · ${m.cardFrom} (planned pricing).`,
+  intro: `Hardware wallet or card wallet — same self-custody philosophy. ${m.hardwareFrom} · ${m.cardFrom}.`,
 };
 
 export type Benefit = { id: "ownership" | "security" | "simplicity" | "premium"; title: string; text: string };
@@ -98,7 +98,7 @@ export const benefits: Benefit[] = [
   {
     id: "security",
     title: "Security",
-    text: "Planned secure-element architecture, offline key storage, and physical confirmation for sensitive actions.",
+    text: "Secure-element architecture, offline key storage, and physical confirmation for sensitive actions.",
   },
   {
     id: "simplicity",
@@ -119,8 +119,7 @@ export const faqs: FaqItem[] = [
     id: "what-is-falaha",
     question: "What is Falaha Wallet?",
     answer: [
-      "Falaha Wallet is FALAH's cold-wallet collection: a Falaha Hardware Wallet and a Falaha Card Wallet for self-custody. The collection is in development.",
-      `Imagery on ${siteConfig.url.replace("https://", "")} is ${m.imageryLabel.toLowerCase()} only, not production hardware. ${m.specNotice}`,
+      "Falaha Wallet is FALAH's cold-wallet collection: a Falaha Hardware Wallet and a Falaha Card Wallet for self-custody.",
     ],
   },
   {
@@ -134,8 +133,8 @@ export const faqs: FaqItem[] = [
     id: "hardware-vs-card",
     question: "What is the difference between hardware and card wallets?",
     answer: [
-      "The Hardware Wallet is planned as a pocket device with its own display and confirmation control.",
-      "The Card Wallet is planned as a slim card using NFC with the Falaha mobile app for review and approval. Both are designed to keep signing keys offline.",
+      "The Hardware Wallet is a pocket device with its own display and confirmation control.",
+      "The Card Wallet is a slim card using NFC with the Falaha mobile app for review and approval. Both keep signing keys offline.",
     ],
   },
   {
@@ -149,7 +148,7 @@ export const faqs: FaqItem[] = [
     id: "lose-wallet",
     question: "What happens if I lose my wallet?",
     answer: [
-      "With self-custody, losing the device does not mean losing your assets if you still have your recovery backup. Restore onto a new Falaha Wallet through the planned in-app flow.",
+      "With self-custody, losing the device does not mean losing your assets if you still have your recovery backup. Restore onto a new Falaha Wallet through the in-app flow.",
       "Without that backup, access cannot be restored. FALAH cannot retrieve your phrase — that is the guarantee of true self-custody.",
     ],
   },
@@ -157,23 +156,23 @@ export const faqs: FaqItem[] = [
     id: "supported-assets",
     question: "Which cryptocurrencies are supported?",
     answer: [
-      `Planned launch support: ${m.plannedNetworks}, plus stablecoins on those networks.`,
-      `Additional assets may follow in firmware and app updates after launch. ${m.specNotice}`,
+      `Launch support includes ${m.plannedNetworks}, plus stablecoins on those networks.`,
+      "Additional assets may follow in firmware and app updates.",
     ],
   },
   {
     id: "availability",
     question: "When will Falaha Wallet be available?",
     answer: [
-      `Target pre-orders: ${m.launchWindowTitle}. Join the waitlist on this page — sign-up opens your email app to send your details to ${siteConfig.contact.email}.`,
-      `Planned shipping: ${m.regions}. Planned pricing: ${m.hardwareFrom} (hardware), ${m.cardFrom} (card). Final dates and prices are confirmed before checkout opens.`,
+      `Pre-orders open ${m.launchWindowTitle}. Join the waitlist on this page — sign-up opens your email app to send your details to ${siteConfig.contact.email}.`,
+      `Shipping: ${m.regions}. Pricing: ${m.hardwareFrom} (hardware), ${m.cardFrom} (card).`,
     ],
   },
 ];
 
 export const finalCta = {
   headline: "Own your digital future.",
-  body: `Join the waitlist for Falaha Wallet. Target launch: ${m.launchWindowTitle}. ${m.specNotice}`,
+  body: `Join the waitlist for Falaha Wallet. Pre-orders target ${m.launchWindowTitle}.`,
 };
 
 export const contact = {
@@ -182,7 +181,7 @@ export const contact = {
 };
 
 export const waitlistForm = {
-  banner: `Target pre-orders ${m.launchWindow}. Join the waitlist — your email app will send your details to ${siteConfig.contact.email}. ${m.specNotice}`,
+  banner: `Pre-orders ${m.launchWindow}. Join the waitlist — your email app will send your details to ${siteConfig.contact.email}.`,
   submitLabel: m.waitlistCta,
   successTitle: "Open your email to finish sign-up.",
   successBody: `If your email app did not open, write to ${siteConfig.contact.email} with your name and product interest. Launch updates only; you can unsubscribe anytime.`,
