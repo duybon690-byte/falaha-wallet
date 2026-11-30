@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { EASE_VAULT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -31,12 +32,15 @@ function Frame({ children, className, label }: FrameProps) {
   );
 }
 
-const draw = {
+const draw: Variants = {
   hidden: { pathLength: 0, opacity: 0 },
   visible: (i = 0) => ({
     pathLength: 1,
     opacity: 1,
-    transition: { pathLength: { duration: 1.4, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.2, delay: 0.15 + i * 0.12 } },
+    transition: {
+      pathLength: { duration: 1.4, delay: 0.15 + i * 0.12, ease: EASE_VAULT },
+      opacity: { duration: 0.2, delay: 0.15 + i * 0.12 },
+    },
   }),
 };
 
