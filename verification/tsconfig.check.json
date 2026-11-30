@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "noEmit": true, "incremental": false, "types": [], "noUnusedLocals": true, "noUnusedParameters": true, "plugins": [] },
+  "include": ["../src/**/*.ts", "../src/**/*.tsx", "../next.config.ts", "./types/stubs.d.ts", "./types/globals.d.ts"],
+  "exclude": []
+}

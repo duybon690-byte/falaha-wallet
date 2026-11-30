@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Falaha design tokens                                                */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* Palette — Premium Obsidian */
+  --color-obsidian: #090b0f;
+  --color-graphite: #171b22;
+  --color-surface: #202630;
+  --color-line: #2a313c;
+  --color-gold: #c9a96e;
+  --color-gold-hi: #e4cb98;
+  --color-gold-lo: #8c6e3f;
+  --color-platinum: #e6e8ec;
+  --color-white: #ffffff;
+  --color-muted: #a5acb8;
+  --color-danger: #e59a8c;
+
+  /* Type */
+  --font-display: var(--font-inter-display), "Inter Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-cardo), "Cardo", ui-serif, Georgia, serif;
+
+  /* Type scale (modular, ~1.25 with display jumps) */
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.4;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.55;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.2;
+  --text-headline: clamp(2.25rem, 1.2rem + 3.6vw, 4.25rem);
+  --text-headline--line-height: 1;
+  --text-display: clamp(2.75rem, 1rem + 6.6vw, 8.2rem);
+  --text-display--line-height: 0.9;
+
+  --tracking-display: -0.035em;
+  --tracking-headline: -0.025em;
+  --tracking-brand: 0.42em;
+
+  /* Motion */
+  --ease-vault: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --spacing-gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
+  --spacing-section: clamp(6rem, 4rem + 8vw, 11rem);
+  --container-site: 84rem;
+  --container-prose: 38rem;
+
+  --breakpoint-xs: 26rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--color-obsidian);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--color-obsidian);
+    color: var(--color-platinum);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    color: var(--color-white);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-gold) 40%, transparent);
+    color: var(--color-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img {
+    user-select: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Hairline that reads as an engraved gold inlay. */
+  .inlay {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-gold) 70%, transparent) 20%,
+      var(--color-gold-hi) 50%,
+      color-mix(in oklab, var(--color-gold) 70%, transparent) 80%,
+      transparent
+    );
+  }
+
+  /* Studio backdrop used behind every product render, so lighting is consistent site-wide. */
+  .studio {
+    background:
+      radial-gradient(ellipse 55% 50% at 50% 42%, color-mix(in oklab, var(--color-gold) 11%, transparent), transparent 70%),
+      radial-gradient(ellipse 85% 75% at 50% 45%, #1b2029 0%, #10131a 50%, var(--color-obsidian) 100%);
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='0.55'/></svg>");
+  }
+
+  .select-chevron {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23C9A96E' stroke-width='1.5'><path d='M1 1l5 5 5-5'/></svg>");
+    background-size: 12px 8px;
+    background-position: right 1rem center;
+    background-repeat: no-repeat;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Hide scrollbar on horizontal galleries while keeping them scrollable. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
