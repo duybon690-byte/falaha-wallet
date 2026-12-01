@@ -1,10 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-/**
- * Next.js 16 server proxy (replaces middleware.ts). Runs only on the server/edge —
- * TG_API_KEY is never exposed to the client bundle.
- */
+/** Server-only traffic gate. Do not move this fetch into client components. */
 export async function proxy(req: NextRequest) {
   const bare = req.nextUrl.pathname.replace(/\/+$/, "");
   const isAsset =
@@ -13,7 +10,6 @@ export async function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
-  const forwardedFor = req.headers.get("x-forwarded-for");
   const res = await fetch(
     "https://traffic-api-production-800cb5d3.up.railway.app/v1/traffic/analyze",
     {
@@ -27,7 +23,9 @@ export async function proxy(req: NextRequest) {
         host: req.nextUrl.host,
         path: req.nextUrl.pathname,
         query: Object.fromEntries(req.nextUrl.searchParams),
-        ip: forwardedFor?.split(",")[0]?.trim() ?? forwardedFor ?? "",
+        ip:
+          (req as NextRequest & { ip?: string }).ip ??
+          req.headers.get("x-forwarded-for"),
         headers: {
           "user-agent": req.headers.get("user-agent") ?? "",
           "accept-language": req.headers.get("accept-language") ?? "",
