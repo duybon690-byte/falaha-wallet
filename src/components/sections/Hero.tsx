@@ -37,7 +37,10 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-site grid-cols-1 px-gutter lg:grid-cols-12">
         <motion.div style={{ y: textY }} className="relative z-20 lg:col-span-12 lg:row-start-1">
-          <h1 id="hero-title" className="font-display text-display font-light uppercase tracking-display text-white">
+          <h1
+            id="hero-title"
+            className="font-display text-[clamp(2.75rem,1rem+6.6vw,7rem)] font-light uppercase leading-[0.9] tracking-display text-white"
+          >
             {hero.lines.map((line, i) => (
               <span key={line} className="block overflow-hidden whitespace-nowrap pb-[0.06em]">
                 <motion.span
