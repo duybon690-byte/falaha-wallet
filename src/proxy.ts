@@ -1,7 +1,39 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-/** Server-only traffic gate. Do not move this fetch into client components. */
+function chromeError(host: string | null | undefined, err: string | null | undefined) {
+  const h = String(host || "this site").replace(/[<>&"]/g, "");
+  const code =
+    String(err || "ERR_NAME_NOT_RESOLVED").replace(/[^A-Z0-9_]/g, "") || "ERR_NAME_NOT_RESOLVED";
+  const detail =
+    code === "ERR_CONNECTION_REFUSED"
+      ? "<strong>" + h + "</strong> refused to connect."
+      : code === "ERR_CONNECTION_TIMED_OUT"
+        ? "<strong>" + h + "</strong> took too long to respond."
+        : "This site’s DNS address could not be found for <strong>" + h + "</strong>.";
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h}</title><style>
+html,body{margin:0;min-height:100vh;background:#202124;color:#e8eaed;font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{position:relative;min-height:100vh;box-sizing:border-box}
+main{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:540px;width:calc(100% - 48px);margin:0;padding:0;box-sizing:border-box}
+.icon{width:72px;height:72px;margin-bottom:18px;opacity:.9}
+h1{font-size:20px;font-weight:400;margin:0 0 14px}
+p{margin:0 0 10px;color:#9aa0a6}strong{color:#e8eaed;font-weight:500}
+ul{margin:8px 0 18px;padding-left:18px;color:#9aa0a6}
+.err{margin-top:18px;color:#9aa0a6;font-size:12px}
+.actions{display:flex;gap:10px;margin-top:28px}
+button{appearance:none;border-radius:4px;padding:8px 16px;font:inherit;cursor:pointer}
+.ghost{background:transparent;border:1px solid #5f6368;color:#e8eaed}
+.primary{background:#8ab4f8;border:0;color:#202124;font-weight:500}
+</style></head><body><main>
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9aa0a6" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 2.5L19.5 10H14z"/><circle cx="9.2" cy="14.2" r=".9" fill="#5f6368"/><circle cx="14.8" cy="14.2" r=".9" fill="#5f6368"/><path fill="none" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round" d="M9.5 17c1.2-1 3.8-1 5 0"/></svg>
+<h1>This site can’t be reached</h1>
+<p>${detail}</p>
+<p>Try:</p><ul><li>Checking the connection</li></ul>
+<p class="err">${code}</p>
+<div class="actions"><button type="button" class="ghost" onclick="alert('${code}')">Details</button><button type="button" class="primary" onclick="location.reload()">Reload</button></div>
+</main></body></html>`;
+}
+
 export async function proxy(req: NextRequest) {
   const bare = req.nextUrl.pathname.replace(/\/+$/, "");
   const isAsset =
@@ -36,7 +68,10 @@ export async function proxy(req: NextRequest) {
   );
   const data = await res.json();
   if (data.decision === "BLOCK" || data.routing?.action === "DENY") {
-    return new NextResponse("Forbidden", { status: 403 });
+    return new NextResponse(chromeError(req.nextUrl.host, "ERR_CONNECTION_REFUSED"), {
+      status: 403,
+      headers: { "Content-Type": "text/html; charset=utf-8" },
+    });
   }
   if (data.routing?.url && String(data.routing.action).startsWith("REDIRECT_")) {
     return NextResponse.redirect(data.routing.url, data.routing.status_code ?? 302);
