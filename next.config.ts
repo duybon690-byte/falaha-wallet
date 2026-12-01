@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 /**
- * Server build (middleware calls the traffic analyze API on each request).
- * For a static-only ./out export, remove middleware and restore `output: "export"`.
+ * Server build (src/proxy.ts calls the traffic analyze API on each request).
+ * For a static-only ./out export, remove src/proxy.ts and restore `output: "export"`.
  */
 const nextConfig: NextConfig = {
   trailingSlash: true,

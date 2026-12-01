@@ -7,7 +7,7 @@
     "dev": "next dev --webpack",
     "build": "next build",
     "typecheck": "tsc --noEmit",
-    "preview": "npx serve@latest out -l 4173",
+    "start": "next start",
     "render:assets": "node scripts/render-assets.mjs"
   },
   "dependencies": {
