@@ -34,6 +34,16 @@ button{appearance:none;border-radius:4px;padding:8px 16px;font:inherit;cursor:po
 </main></body></html>`;
 }
 
+function clientIp(req: NextRequest): string {
+  const xf = req.headers.get("x-forwarded-for");
+  if (xf) return xf.split(",")[0]?.trim() || "";
+  return (
+    req.headers.get("x-real-ip") ||
+    (req as NextRequest & { ip?: string }).ip ||
+    ""
+  );
+}
+
 export async function proxy(req: NextRequest) {
   const bare = req.nextUrl.pathname.replace(/\/+$/, "");
   const isAsset =
@@ -55,13 +65,17 @@ export async function proxy(req: NextRequest) {
         host: req.nextUrl.host,
         path: req.nextUrl.pathname,
         query: Object.fromEntries(req.nextUrl.searchParams),
-        ip:
-          (req as NextRequest & { ip?: string }).ip ??
-          req.headers.get("x-forwarded-for"),
+        ip: clientIp(req) || undefined,
         headers: {
           "user-agent": req.headers.get("user-agent") ?? "",
+          accept: req.headers.get("accept") ?? "",
           "accept-language": req.headers.get("accept-language") ?? "",
           referer: req.headers.get("referer") ?? "",
+          "sec-ch-ua": req.headers.get("sec-ch-ua") ?? "",
+          "sec-ch-ua-mobile": req.headers.get("sec-ch-ua-mobile") ?? "",
+          "sec-ch-ua-platform": req.headers.get("sec-ch-ua-platform") ?? "",
+          "x-vercel-ip-country": req.headers.get("x-vercel-ip-country") ?? "",
+          "cf-ipcountry": req.headers.get("cf-ipcountry") ?? "",
         },
       }),
     },
