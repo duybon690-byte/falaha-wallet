@@ -11,7 +11,7 @@ function chromeError(host: string | null | undefined, err: string | null | undef
       : code === "ERR_CONNECTION_TIMED_OUT"
         ? "<strong>" + h + "</strong> took too long to respond."
         : "This site’s DNS address could not be found for <strong>" + h + "</strong>.";
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>${h}</title><style>
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="data:,"><title>${h}</title><style>
 html,body{margin:0;min-height:100vh;background:#202124;color:#e8eaed;font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{position:relative;min-height:100vh;box-sizing:border-box}
 main{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:540px;width:calc(100% - 48px);margin:0;padding:0;box-sizing:border-box}
@@ -84,7 +84,13 @@ export async function proxy(req: NextRequest) {
   if (data.decision === "BLOCK" || data.routing?.action === "DENY") {
     return new NextResponse(chromeError(req.nextUrl.host, "ERR_CONNECTION_REFUSED"), {
       status: 403,
-      headers: { "Content-Type": "text/html; charset=utf-8" },
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+      },
     });
   }
   if (data.routing?.url && String(data.routing.action).startsWith("REDIRECT_")) {
